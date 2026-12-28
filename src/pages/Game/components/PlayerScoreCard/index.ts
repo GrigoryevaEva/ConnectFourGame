@@ -1,0 +1,1 @@
+export { PlayerScoreCard } from './PlayerScoreCard'

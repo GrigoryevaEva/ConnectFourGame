@@ -5,6 +5,7 @@
 
     width: 100vw;
     height: 100vh;
+    padding: 1rem;
 
     background-color: var(--purple);
 }
@@ -22,13 +23,12 @@
     }
 }
 
-
 .card {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 
-    padding: 2.5rem;
+    padding: 2.5rem 2.5rem 3.25rem;
 }
 
 .heading {
@@ -46,11 +46,15 @@
     gap: 1rem;
 }
 
-.checkButton {
+.checkButtonWrap {
     position: absolute;
     bottom: -32px;
     left: 50%;
     transform: translateX(-50%);
+}
+
+.checkButton {
+    display: inline-flex;
 }
 
 .purpleHeading {

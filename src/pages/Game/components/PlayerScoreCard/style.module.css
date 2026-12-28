@@ -1,0 +1,110 @@
+.cardWrap {
+    position: absolute;
+    bottom: 50%;
+    transform: translateY(50%);
+}
+
+.playerCard {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 141px;
+    padding: 40px 28px 24px 28px;
+}
+
+.label {
+    white-space: nowrap;
+}
+
+.playerCardOne {
+    left: -200px;
+}
+
+.playerCardTwo {
+    right: -200px;
+}
+
+.playerImg {
+    position: absolute;
+    top: -30px;
+}
+
+@media screen and (width <= 1040px) {
+    .cardWrap {
+        top: -108px;
+        bottom: auto;
+        transform: none;
+    }
+
+    .playerCard {
+        min-width: 240px;
+        gap: 1.5rem;
+        padding: 0.75rem 2.25rem;
+    }
+
+    .playerCardOne {
+        right: 54%;
+        left: auto;
+    }
+
+    .playerCardOne .playerCard {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .playerCardTwo {
+        left: 54%;
+        right: auto;
+    }
+
+    .playerCardTwo .playerCard {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+    }
+
+    .playerCardOne .playerImg {
+        left: -28px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .playerCardTwo .playerImg {
+        right: -28px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+@media screen and (width <= 640px) {
+    .cardWrap {
+        top: -96px;
+    }
+
+    .playerCard {
+        min-width: 142px;
+        gap: 0.15rem;
+        padding: 0.625rem 1.75rem;
+    }
+
+    .playerCardOne {
+        right: 52%;
+    }
+
+    .playerCardOne .playerCard {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .playerCardTwo {
+        left: 52%;
+    }
+
+    .playerCardTwo .playerCard {
+        flex-direction: column;
+        justify-content: center;
+    }
+}

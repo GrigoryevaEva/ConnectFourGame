@@ -7,208 +7,20 @@
 
     height: 100vh;
     width: 100vw;
+    overflow: hidden;
 
     background-color: var(--purple);
 }
 
-.board {
+.boardStage {
+    z-index: 10;
     position: relative;
 
     display: flex;
     justify-content: center;
+    margin-top: 1.5rem;
 
     width: fit-content;
-}
-
-.blackBoard {
-    z-index: 50;
-
-    position: relative;
-
-    pointer-events: none;
-}
-
-.whiteBoard {
-    z-index: 100;
-
-    position: absolute;
-    left: 0;
-
-    pointer-events: none;
-}
-
-.boardWrapper {
-    z-index: 70;
-
-    position: absolute;
-    left: 17px;
-    right: 17px;
-    top: 16px;
-
-    display: flex;
-    justify-content: space-between;
-}
-
-.col {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-}
-
-.marker {
-    position: absolute;
-    top: -55px;
-
-    opacity: 0;
-    transition: all 0.2s;
-}
-
-.markerVisible {
-    opacity: 1;
-    transition: all 0.2s;
-}
-
-.cell {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 70px;
-    height: 75px;
-}
-
-.winMarker {
-    z-index: 1000;
-    position: absolute;
-
-    width: 34px;
-    height: 34px;
-
-    border-radius: 100%;
-    border: 6px solid var(--white);
-
-    animation: win-marker 1s;
-}
-
-@keyframes win-marker {
-    0% {
-        opacity: 0;
-    }
-
-    65% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
-}
-
-.cellImg {
-    --cell-height: 88px;
-    --start-offset: calc(var(--row-index) * var(--cell-height) * -1);
-    
-    animation: fall-cell 1s 1 normal;
-    animation-fill-mode: both;
-}
-
-@keyframes fall-cell {
-    0% {
-        opacity: 0;
-        transform: translateY(calc(var(--start-offset)));
-        animation-timing-function: ease-in;
-    }
-
-    10% {
-        opacity: 1;
-        transform: translateY(calc(var(--start-offset)));
-        animation-timing-function: ease-in;
-    }
-
-    65% {
-        transform: translateY(5px);
-        animation-timing-function: ease-out;
-    }
-
-    75% {
-        transform: translateY(-8px);
-        animation-timing-function: ease-in;
-    }
-
-    85% {
-        transform: translateY(3px);
-        animation-timing-function: ease-out;
-    }
-
-    93% {
-        transform: translateY(-2px);
-        animation-timing-function: ease-in;
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-.resultGameCard {
-    z-index: 150;
-
-    position: absolute;
-    bottom: -128px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    width: 285px;
-
-    padding: 20px;
-}
-
-.turnCard {
-    z-index: 150;
-
-    position: absolute;
-    bottom: -128px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-}
-
-.turnInfo {
-    position: absolute;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-}
-
-.header {
-    position: fixed;
-    top: 0;
-
-    width: 100vw;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10%;
-
-    padding: 1.875rem;
-}
-
-.headerButton {
-    width: 6.75rem;
 }
 
 .footer {
@@ -224,6 +36,7 @@
     border-top-right-radius: 60px;
 
     background-color: var(--purple-dark);
+    transition: background-color 0.45s ease;
 }
 
 .footerWinOne {
@@ -234,132 +47,18 @@
     background-color: var(--yellow);
 }
 
-.playerCard {
-    position: absolute;
-    bottom: 50%;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    padding: 40px 30px 30px 30px;
-}
-
-.playerCardOne {
-    left: -200px;
-}
-
-.playerCardTwo {
-    right: -200px;
-}
-
-.playerImg {
-    position: absolute;
-    top: -30px;
+.footerDraw {
+    background-color: #4623a8;
 }
 
 @media screen and (width <= 1040px) {
-    .header {
-        padding: 1rem;
-        justify-content: space-around;
-    }
-
-    .board {
+    .boardStage {
         bottom: -30px;
-    }
-
-    .playerCard {
-        top: -100px;
-        bottom: auto;
-
-        gap: 2rem;
-
-        padding: 0 2.5rem;
-    }
-
-    .playerCardOne {
-        flex-direction: row;
-        right: 55%;
-        left: auto;
-    }
-
-    .playerCardTwo {
-        flex-direction: row-reverse;
-        left: 55%;
-        right: auto;
-    }
-
-    .playerCardTwo .playerImg {
-        right: -30px;
-    }
-
-    .playerCardOne .playerImg {
-        left: -30px;
-    }
-
-    .playerCard .playerImg {
-        top: 50%;
-        transform: translateY(-50%);
     }
 }
 
 @media screen and (width <= 640px) {
     .footer {
         height: 32vh;
-    }
-
-    .resultGameCard {
-        bottom: -150px;
-    }
-
-    .turnCard {
-        bottom: -150px;
-    }
-
-    .playerCard {
-        top: -100px;
-
-        flex-direction: column;
-        gap: 0;
-
-        padding: 0.625rem 2.5rem;
-    }
-
-    .playerCardOne {
-        right: 52%;
-    }
-
-    .playerCardTwo {
-        left: 52%;
-    }
-
-    .playerCard .playerImg {
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    .boardWrapper {
-        left: 7px;
-        right: 8px;
-        top: 5px;
-
-        justify-content: space-between;
-
-        gap: 0;
-    }
-
-    .col {
-        gap: 1px;
-    }
-
-    .cell {
-        width: 40px;
-        height: 46px;
-    }
-
-    .winMarker {
-        width: 20px;
-        height: 20px;
     }
 }

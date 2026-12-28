@@ -1,0 +1,133 @@
+.boardArea {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 632px;
+    height: 594px;
+}
+
+.blackBoard {
+    z-index: 50;
+    position: relative;
+    pointer-events: none;
+}
+
+.whiteBoard {
+    z-index: 100;
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+}
+
+.boardWrapper {
+    z-index: 70;
+    position: absolute;
+    left: 17px;
+    right: 17px;
+    top: 16px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.floatingMarker {
+    position: absolute;
+    top: -54px;
+    left: 0;
+    margin-left: -19px;
+
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.col {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    border-radius: 999px;
+    transition: background-color 0.18s ease;
+}
+
+.colPlayable {
+    cursor: pointer;
+}
+
+.colDisabled {
+    cursor: default;
+}
+
+.colHovered {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cell {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 70px;
+    height: 75px;
+}
+
+.cellImg {
+    display: block;
+    will-change: transform, opacity;
+}
+
+.ghostDisc {
+    display: block;
+    opacity: 0.28;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.winMarker {
+    z-index: 10;
+    position: absolute;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 100%;
+    border: 6px solid var(--white);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+
+    pointer-events: none;
+}
+
+@media screen and (width <= 640px) {
+    .boardArea {
+        width: 335px;
+        height: 320px;
+    }
+
+    .boardWrapper {
+        left: 7px;
+        right: 8px;
+        top: 5px;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .col {
+        gap: 1px;
+    }
+
+    .cell {
+        width: 40px;
+        height: 46px;
+    }
+
+    .winMarker {
+        width: 20px;
+        height: 20px;
+        border-width: 4px;
+    }
+}

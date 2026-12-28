@@ -8,12 +8,14 @@ interface IAppHeadingProps {
 }
 
 export const AppHeading = (props: IAppHeadingProps) => {
-    return (
-        <p className={`
-            ${style.root}
-            ${props.theme === 'dark' && style.dark}
-            ${style[props.size]}
-            ${props.className ?? ''}
-        `}>{props.text}</p>
-    )
+  const classes = [
+    style.root,
+    props.theme === 'dark' ? style.dark : '',
+    style[props.size],
+    props.className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return <p className={classes}>{props.text}</p>
 }

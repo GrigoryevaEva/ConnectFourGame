@@ -10,12 +10,17 @@
 
     box-shadow: 0 10px var(--black);
 
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
 .main:hover {
-    border: 3px solid var(--purple-dark);
+    border-color: var(--purple-dark);
     box-shadow: 0 10px var(--purple-dark);
+}
+
+.main:active {
+    transform: translateY(4px);
+    box-shadow: 0 6px var(--purple-dark);
 }
 
 .main:has(img) {
@@ -34,14 +39,22 @@
     padding: 0.625rem 1.25rem;
     border-radius: 1.25rem;
 
-    transition: all 0.2s;
+    transition: background-color 0.2s ease, transform 0.12s ease;
 }
 
 .secondary:hover {
     background-color: var(--pink);
 }
 
+.secondary:active {
+    transform: scale(0.96);
+}
+
 .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     width: 4rem;
     height: 4rem;
 
@@ -52,10 +65,15 @@
 
     box-shadow: 0 5px var(--black);
 
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
 .icon:hover {
-    border: 3px solid var(--purple-dark);
+    border-color: var(--purple-dark);
     box-shadow: 0 5px var(--purple-dark);
+}
+
+.icon:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px var(--purple-dark);
 }

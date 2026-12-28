@@ -1,15 +1,20 @@
 .root {
     z-index: 500;
-    position: absolute;
+    position: fixed;
+    inset: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 1.25rem;
 
-    width: 100vw;
-    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
 
-    background-color: rgba(0, 0, 0, 0.35);
+.modalWrap {
+    width: 100%;
+    max-width: 30rem;
 }
 
 .modal {
@@ -19,8 +24,7 @@
     justify-content: center;
     gap: 2.5rem;
 
-    width: 50vw;
-    max-width: 30rem;
+    width: 100%;
     min-width: 15.6rem;
 
     padding: 2.5rem;
