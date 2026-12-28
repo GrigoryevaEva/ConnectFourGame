@@ -4,24 +4,24 @@
 
 ### Бросай фишки. Строй ловушки. Собери 4 в ряд быстрее соперника!
 
-```
-  1   2   3   4   5   6   7
-┌───┬───┬───┬───┬───┬───┬───┐
-│   │   │   │   │   │   │   │
-│   │   │   │ 🔴 │   │   │   │
-│   │   │ 🔴 │ 🟡 │   │   │   │
-│   │ 🔴 │ 🟡 │ 🟡 │ 🔴 │   │   │
-│ 🔴 │ 🟡 │ 🔴 │ 🟡 │ 🟡 │ 🔴 │   │
-└───┴───┴───┴───┴───┴───┴───┘
-        ✨ 4 В РЯД! ✨
-```
-
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=fff)
 ![GSAP](https://img.shields.io/badge/GSAP-Animations-88CE02?style=for-the-badge&logo=greensock&logoColor=000)
 ![Vitest](https://img.shields.io/badge/Vitest-24%20Tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=fff)
 
+<br />
+
+<img src="docs/screenshots/gameplay-cpu.png" alt="Connect Four — игра против компьютера (HARD)" width="820" />
+
 </div>
+
+---
+
+## 📸 Скриншоты
+
+| Главное меню и выбор сложности CPU | Победа — 4 в ряд! |
+| :---: | :---: |
+| ![Главное меню](docs/screenshots/menu.png) | ![Победа в партии](docs/screenshots/win.png) |
 
 ---
 
@@ -147,6 +147,11 @@ src/
 - `ai.test.ts` — немедленная победа, блокировка угроз, выбор центра на Hard, обход полных колонок, корректный возврат `null` при тупике.
 - `useGameStore.test.ts` — сценарии PvP и PvCPU, блокировка кликов в ход CPU, пауза/продолжение таймера и хода CPU, таймаут хода, чередование стартующего игрока, сброс состояния.
 - `Game.test.tsx` — интеграционные тесты UI: меню, запуск VS CPU, автоответ CPU, отображение ничьей `NO MOVES LEFT / DRAW`, пауза через `MENU` и `Esc`.
+
+### Ветки и релизы
+
+- `dev` — основная ветка разработки.
+- `main` — **всегда содержит код последнего релиза** (обновляется при публикации каждого нового тега и GitHub Release).
 
 ### Атрибуция
 
