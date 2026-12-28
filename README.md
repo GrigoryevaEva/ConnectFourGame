@@ -2,7 +2,7 @@
 
 # 🔴🟡 CONNECT FOUR GAME 🟡🔴
 
-### Бросай фишки. Строй ловушки. Собери 4 в ряд быстрее соперника!
+### Drop your discs. Set your traps. Connect 4 before your opponent does!
 
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=000)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=fff)
@@ -11,150 +11,139 @@
 
 <br />
 
-<img src="docs/screenshots/gameplay-cpu.png" alt="Connect Four — игра против компьютера (HARD)" width="820" />
+<img src="docs/screenshots/gameplay-cpu.png" alt="Connect Four — VS CPU (HARD) gameplay" width="820" />
 
 </div>
 
 ---
 
-## 📸 Скриншоты
+## 📸 Screenshots
 
-| Главное меню и выбор сложности CPU | Победа — 4 в ряд! |
+| Main Menu & CPU Difficulty | Victory — 4 in a Row! |
 | :---: | :---: |
-| ![Главное меню](docs/screenshots/menu.png) | ![Победа в партии](docs/screenshots/win.png) |
+| ![Main Menu](docs/screenshots/menu.png) | ![Victory Screen](docs/screenshots/win.png) |
 
 ---
 
-## 🎮 Выбирай арену
+## 🎮 Choose Your Arena
 
-### 🤖 VS CPU — Дуэль с компьютером
-Брось вызов встроенному ИИ на трёх уровнях сложности:
-- 🟢 **EASY** — расслабленная разминка, бот иногда зевает угрозы и играет легко.
-- 🟡 **MEDIUM** — тактический соперник: блокирует твои тройки, добивает свои и просчитывает ходы вперёд.
-- 🔥 **HARD** — безжалостный стратег на **Minimax + Alpha-Beta**, захватывает центр и ловит на двойных вилках.
+### 🤖 VS CPU — Duel the AI
+Challenge the built-in AI across three difficulty levels:
+- 🟢 **EASY** — laid-back warm-up; the bot occasionally misses threats and plays casually.
+- 🟡 **MEDIUM** — tactical rival; blocks your threes, takes immediate wins, and looks ahead.
+- 🔥 **HARD** — ruthless strategist powered by **Minimax + Alpha-Beta pruning**, fighting for center control and setting double traps.
 
-### 👥 VS PLAYER — Классика на двоих
-Сразись с другом за одним экраном: 30 секунд на ход, чередование первого игрока в каждом раунде и живой счёт побед.
-
----
-
-## ✨ Чем крута эта версия
-
-- 🎬 **Сочные GSAP-анимации** — фишки падают с реалистичным отскоком, маркер плавно скользит над колонками, а победная четвёрка вспыхивает пульсирующими кольцами.
-- 👻 **Превью-призрак хода** — при наведении сразу видно, в какую ячейку приземлится фишка.
-- ⏳ **Таймер на 30 секунд** — на последних 5 секундах включается напряжённая пульсация: не успел — ход переходит сопернику!
-- 🤝 **Честный отлов тупика (Draw)** — если поле 7×6 заполнено целиком и никто не собрал четвёрку, игра мгновенно фиксирует ничью, мягко встряхивает доску и предлагает реванш.
-- 🔊 **Живой звук прямо в браузере** — аккуратные звуки падения фишек, победы и ничьей на Web Audio API (можно выключить в один клик в шапке).
-- 🎨 **Дизайн по системе Frontend Mentor** — сочные нео-бруталистские цвета, чёткие контуры и адаптив под десктоп, планшет и мобильный.
+### 👥 VS PLAYER — Classic Head-to-Head
+Play against a friend on the same device with a 30-second turn timer, alternating first movers each round, and a live scoreboard.
 
 ---
 
-## 🕹️ Как играть
+## 🕹️ How to Play
 
-| Действие | Мышь / Тач | Клавиатура |
+| Action | Mouse / Touch | Keyboard |
 | :--- | :--- | :--- |
-| Выбрать колонку | Навести курсор на колонку | `←` / `→` |
-| Бросить фишку | Клик по колонке | `Enter` / `Space` или клавиши `1`–`7` |
-| Пауза / закрыть правила | Кнопка **MENU** | `Esc` |
+| Pick a column | Hover over a column | `←` / `→` |
+| Drop a disc | Click a column | `Enter` / `Space` or keys `1`–`7` |
+| Pause / close rules | **MENU** button | `Esc` |
 
-> 💡 **Правила за 10 секунд:** Красные ходят первыми в стартовой партии. Ходите по очереди, бросая по одной фишке. Побеждает тот, кто первым выстроит **4 фишки подряд** — по вертикали, горизонтали или диагонали. В следующей партии первым ходит второй игрок!
+> 💡 **Quick rules:** Red goes first in the opening round. Alternate turns dropping one disc at a time. The first player to line up **4 discs in a row** — vertically, horizontally, or diagonally — wins! If the 7×6 board fills up with no winner, the game ends in a draw. The starter of the previous round goes second in the next one.
 
 ---
 
 <details>
-<summary><strong>🛠️ Инфа для девелоперов</strong></summary>
+<summary><strong>🛠️ For developers</strong></summary>
 
-### Стек и зависимости
+### Stack & Dependencies
 
 - **UI:** React 19, TypeScript, CSS Modules
-- **Состояние:** Zustand 5
-- **Анимации:** GSAP 3
-- **Звук:** Web Audio API (без внешних аудиофайлов)
-- **Сборка и качество:** Vite 8, ESLint 10, Vitest + Testing Library (`jsdom`)
-- **Внепроцессные зависимости:** отсутствуют — приложение работает полностью в браузере.
+- **State:** Zustand 5
+- **Animations:** GSAP 3
+- **Audio:** Web Audio API (zero external audio files)
+- **Tooling:** Vite 8, ESLint 10, Vitest + Testing Library (`jsdom`)
+- **External services:** none — runs 100% client-side in the browser.
 
-### Конфигурация
+### Configuration
 
-| Параметр | Назначение | Обязательный | По умолчанию | Пример |
-|----------|------------|--------------|--------------|--------|
-| `VITE_STATIC_BASE_URL` | Базовый URL статических ассетов сборки Vite | Нет | `/` | `https://cdn.example.com/connect-four/` |
+| Variable | Purpose | Required | Default | Example |
+|----------|---------|----------|---------|---------|
+| `VITE_STATIC_BASE_URL` | Base URL for Vite static assets | No | `/` | `https://cdn.example.com/connect-four/` |
 
-### Локальная разработка и команды
+### Local Development & Scripts
 
 ```bash
-# Установка зависимостей
+# Install dependencies
 npm ci
 
-# Запуск dev-сервера
+# Start dev server
 npm run dev
 
-# Запуск unit- и интеграционных тестов (Vitest)
+# Run unit & integration tests (Vitest)
 npm test
 
-# Тесты в watch-режиме
+# Run tests in watch mode
 npm run test:watch
 
-# Проверка линтером
+# Lint codebase
 npm run lint
 
-# Проверка типов и production-сборка
+# Type-check & production build
 npm run build
 
-# Предпросмотр собранного бандла
+# Preview production bundle
 npm run preview
 ```
 
-### Архитектура проекта
+### Project Architecture
 
 ```text
 src/
-├── main.tsx                        # Точка входа React-приложения
-├── app/                            # Корневой компонент App и маршрутизация экранов
+├── main.tsx                        # React entrypoint
+├── app/                            # Root App component & screen routing
 ├── entities/
 │   └── game/
-│       ├── index.ts                # Публичный API игровой сущности
+│       ├── index.ts                # Public game entity API
 │       └── model/
-│           ├── types.ts            # Типы доски, режимов, сложности и статусов
-│           ├── constants.ts        # Размеры поля 7×6, таймер, задержки
-│           ├── board.ts            # Чистая иммутабельная логика доски, побед и тупика
-│           ├── ai.ts               # ИИ (Easy / Medium / Hard, Minimax + Alpha-Beta)
-│           ├── useGameStore.ts     # Zustand store, таймер хода и цикл ходов CPU
-│           └── *.test.ts           # Unit-тесты движка, ИИ и стора
+│           ├── types.ts            # Board, mode, difficulty & status types
+│           ├── constants.ts        # 7×6 board dimensions, timer & delays
+│           ├── board.ts            # Pure immutable board, win & draw engine
+│           ├── ai.ts               # CPU AI (Easy / Medium / Hard, Minimax + Alpha-Beta)
+│           ├── useGameStore.ts     # Zustand store, turn timer & CPU turn loop
+│           └── *.test.ts           # Engine, AI & store unit tests
 ├── pages/
-│   ├── Menu/                       # Главное меню, выбор режима и уровня CPU
-│   ├── Rules/                      # Экран правил игры
+│   ├── Menu/                       # Main menu, mode & CPU difficulty picker
+│   ├── Rules/                      # Game rules screen
 │   └── Game/
-│       ├── Game.tsx                # Оркестрация партии, клавиатура, звуки
-│       ├── Game.test.tsx           # Интеграционные UI-тесты
+│       ├── Game.tsx                # Match orchestration, keyboard & audio
+│       ├── Game.test.tsx           # UI integration tests
 │       └── components/
-│           ├── GameHeader/         # Шапка, логотип, бейдж режима, звук, рестарт
-│           ├── GameBoard/          # Доска, GSAP-анимации падения, маркер, превью
-│           ├── PlayerScoreCard/    # Карточки игроков и анимация счёта
-│           ├── GameStatusCard/     # Таймер хода, индикатор CPU, победа и ничья
-│           └── PauseModal/         # Модальное окно паузы
+│           ├── GameHeader/         # Header, logo, mode badge, mute & restart
+│           ├── GameBoard/          # Board, GSAP drop physics, marker & ghost preview
+│           ├── PlayerScoreCard/    # Player score cards & score animations
+│           ├── GameStatusCard/     # Turn timer, CPU indicator, win & draw banners
+│           └── PauseModal/         # Pause modal dialog
 ├── shared/
-│   ├── composables/                # Хуки (useWindowSize)
-│   ├── constants/                  # Брейкпоинты адаптивности
-│   ├── lib/sound.ts                # Синтезатор звуков на Web Audio API
-│   └── ui/                         # Базовые UI-компоненты, стили, шрифты и SVG-ассеты
-└── test/setup.ts                   # Настройка Testing Library + jest-dom
+│   ├── composables/                # Hooks (useWindowSize)
+│   ├── constants/                  # Responsive breakpoints
+│   ├── lib/sound.ts                # Web Audio API sound synthesizer
+│   └── ui/                         # Shared UI components, styles, fonts & SVG assets
+└── test/setup.ts                   # Testing Library + jest-dom setup
 ```
 
-### Тестирование
+### Testing
 
-В проекте настроено 24 автоматических теста (`npm test`):
-- `board.test.ts` — падение фишек, иммутабельность, победы по вертикали/горизонтали/диагоналям, серии из 5+ фишек, отлов тупика на 42-м ходе и приоритет победы на 42-м ходе.
-- `ai.test.ts` — немедленная победа, блокировка угроз, выбор центра на Hard, обход полных колонок, корректный возврат `null` при тупике.
-- `useGameStore.test.ts` — сценарии PvP и PvCPU, блокировка кликов в ход CPU, пауза/продолжение таймера и хода CPU, таймаут хода, чередование стартующего игрока, сброс состояния.
-- `Game.test.tsx` — интеграционные тесты UI: меню, запуск VS CPU, автоответ CPU, отображение ничьей `NO MOVES LEFT / DRAW`, пауза через `MENU` и `Esc`.
+24 automated tests (`npm test`):
+- `board.test.ts` — disc drops, immutability, vertical/horizontal/diagonal wins, 5+ in a row, draw detection on move 42, and win priority on move 42.
+- `ai.test.ts` — immediate wins, threat blocking, center preference on Hard, avoiding full columns, and returning `null` on a full board.
+- `useGameStore.test.ts` — PvP and PvCPU flows, input locking during CPU turns, pause/resume timer & CPU scheduling, turn timeout, starter alternation, and state reset.
+- `Game.test.tsx` — UI integration tests for menu, VS CPU flow, draw banner (`NO MOVES LEFT / DRAW`), and pause modal via `MENU` / `Esc`.
 
-### Ветки и релизы
+### Branches & Releases
 
-- `dev` — основная ветка разработки.
-- `main` — **всегда содержит код последнего релиза** (обновляется при публикации каждого нового тега и GitHub Release).
+- `dev` — active development branch.
+- `main` — **always mirrors the latest release** (updated alongside each release tag and GitHub Release).
 
-### Атрибуция
+### Credits
 
-Дизайн и визуальная система взяты из челленджа [Frontend Mentor — Connect Four Game](https://www.frontendmentor.io).
+Design system and visual assets are based on the [Frontend Mentor — Connect Four Game](https://www.frontendmentor.io) challenge.
 
 </details>
