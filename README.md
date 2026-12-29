@@ -137,6 +137,65 @@ src/
 - `useGameStore.test.ts` — PvP and PvCPU flows, input locking during CPU turns, pause/resume timer & CPU scheduling, turn timeout, starter alternation, and state reset.
 - `Game.test.tsx` — UI integration tests for menu, VS CPU flow, draw banner (`NO MOVES LEFT / DRAW`), and pause modal via `MENU` / `Esc`.
 
+### Deployment (`update.sh`)
+
+`update.sh` updates the repository to an explicitly verified branch and commit, builds the production bundle inside an ephemeral `node:24-bookworm` Docker container (`docker run --rm`), verifies the generated `dist/` output, and swaps it into place with rollback support.
+
+#### Server Requirements
+
+- **Bash** (`#!/usr/bin/env bash`), **Git**, and **Docker** (CLI + access to the running Docker daemon).
+- **No Node.js or npm on the host** — dependencies (`npm ci --include=dev`) and the production build (`npm run build`) run strictly inside a disposable container with only the build files exported from the verified commit.
+- Existing web server configured to serve static files from `dist/`.
+- Optional: set `VITE_STATIC_BASE_URL` in the environment if the app is served under a non-root base path.
+
+#### Obtaining the Full Commit Hash (Manual Run)
+
+Before running manually, resolve the full commit hash of the target branch on `origin`:
+
+```bash
+target_branch="main"
+target_commit="$(git ls-remote origin "refs/heads/${target_branch}" | awk '{print $1}')"
+echo "$target_commit"
+```
+
+#### Running the Update
+
+Both `--branch` and `--commit` (full 40-char SHA-1 or 64-char SHA-256 hash) are mandatory:
+
+```bash
+./update.sh --branch "$target_branch" --commit "$target_commit"
+```
+
+#### Verifying the Result
+
+1. Confirm `./update.sh` exits with code `0` and prints `✓ Update finished successfully`.
+2. Verify the checked-out branch and commit:
+   ```bash
+   git branch --show-current
+   git rev-parse HEAD
+   ```
+3. Verify `dist/index.html` and the referenced `dist/assets/*` JS/CSS files exist, then check the live URL served by your web server.
+
+#### First-Time Migration from an Untracked `update.sh`
+
+If the server already has an untracked local `update.sh` in the repository root, Git will refuse to overwrite it during the first update. Migrate safely in two steps:
+
+1. Move the untracked `update.sh` **outside** the repository working tree:
+   ```bash
+   mv update.sh /tmp/connect-four-update.sh.legacy
+   ```
+2. Fetch and verify the target commit, fast-forward to install the tracked `update.sh`, and run it:
+   ```bash
+   target_branch="main"
+   target_commit="<full-commit-hash>"
+
+   git fetch --no-tags origin "refs/heads/${target_branch}"
+   test "$(git rev-parse FETCH_HEAD^{commit})" = "$target_commit"
+   git merge --ff-only "$target_commit"
+
+   ./update.sh --branch "$target_branch" --commit "$target_commit"
+   ```
+
 ### Branches & Releases
 
 - `dev` — active development branch.
